@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/paid-ads-skill-pack/core/schemas/audit-input.schema.json",
+  "title": "Paid Ads Audit Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["business_context", "platforms"],
+  "properties": {
+    "business_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["industry", "primary_goal", "monthly_ad_spend"],
+      "properties": {
+        "industry": {
+          "type": "string",
+          "description": "Business type such as saas, ecommerce, local-service, b2b-enterprise, healthcare, finance, agency, or other."
+        },
+        "primary_goal": {
+          "type": "string",
+          "description": "Primary optimization goal such as revenue, leads, calls, app installs, or brand."
+        },
+        "monthly_ad_spend": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3,
+          "default": "USD"
+        },
+        "target_cpa": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "target_roas": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "geographies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "data_available"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": ["google", "meta", "youtube", "linkedin", "tiktok", "microsoft", "apple", "other"]
+          },
+          "monthly_spend": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "budget_share": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "data_available": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["export", "screenshot", "manual_metrics", "api", "landing_page", "creative_assets", "none"]
+            }
+          },
+          "lookback_days": {
+            "type": ["integer", "null"],
+            "minimum": 1
+          },
+          "account_notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "type"],
+        "properties": {
+          "path": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["csv", "json", "xlsx", "screenshot", "pdf", "markdown", "text", "url", "other"]
+          },
+          "platform": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

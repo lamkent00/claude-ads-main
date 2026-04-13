@@ -1,0 +1,20 @@
+{
+  "name": "smoke-audit",
+  "description": "Minimal audit routing and output artifact smoke cases for portable adapters.",
+  "cases": [
+    {
+      "id": "smoke-google-saas",
+      "prompt": "Audit my Google Ads account. We spend $10000 per month on SaaS leads and target $120 CPA.",
+      "expected_workflow": "ads-google",
+      "must_request_or_use": ["industry", "monthly_ad_spend", "primary_goal", "active_platforms"],
+      "expected_artifacts": ["GOOGLE-ADS-REPORT.md", "audit-score JSON"]
+    },
+    {
+      "id": "smoke-full-audit",
+      "prompt": "Run a full paid ads audit across Google, Meta, LinkedIn, TikTok, and Microsoft.",
+      "expected_workflow": "ads-audit",
+      "expected_specialist_roles": ["audit-google", "audit-meta", "audit-creative", "audit-tracking", "audit-budget", "audit-compliance"],
+      "expected_artifacts": ["ADS-AUDIT-REPORT.md", "ADS-ACTION-PLAN.md", "ADS-QUICK-WINS.md"]
+    }
+  ]
+}

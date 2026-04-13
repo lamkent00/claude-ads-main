@@ -1,0 +1,29 @@
+{
+  "name": "golden-audit-score",
+  "description": "Golden scoring expectations for the preserved weighted rubric.",
+  "checks": [
+    {
+      "id": "warning-half-credit",
+      "input": {
+        "severity": "High",
+        "category_weight": 0.2,
+        "result": "WARNING"
+      },
+      "expected_points": 0.3,
+      "notes": "High severity multiplier 3.0 x category weight 0.2 x warning credit 0.5."
+    },
+    {
+      "id": "aggregate-budget-share",
+      "input": {
+        "platform_scores": [
+          { "platform": "google", "score": 82, "budget_share": 0.4 },
+          { "platform": "meta", "score": 71, "budget_share": 0.35 },
+          { "platform": "linkedin", "score": 90, "budget_share": 0.25 }
+        ]
+      },
+      "expected_aggregate_score": 80.15,
+      "expected_grade": "B",
+      "notes": "Matches core/skills/ads/references/scoring-system.md aggregate example."
+    }
+  ]
+}

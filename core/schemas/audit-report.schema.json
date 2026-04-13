@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/paid-ads-skill-pack/core/schemas/audit-report.schema.json",
+  "title": "Paid Ads Audit Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "executive_summary", "score", "sections", "quick_wins", "action_plan"],
+  "properties": {
+    "title": { "type": "string" },
+    "executive_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aggregate_score", "grade", "business_type", "active_platforms", "top_issues"],
+      "properties": {
+        "aggregate_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "grade": { "type": "string", "enum": ["A", "B", "C", "D", "F"] },
+        "business_type": { "type": "string" },
+        "active_platforms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "top_issues": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "score": {
+      "$ref": "audit-score.schema.json"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "content"],
+        "properties": {
+          "heading": { "type": "string" },
+          "platform": { "type": "string" },
+          "content": { "type": "string" },
+          "findings": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "quick_wins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "action", "estimated_fix_time_minutes", "expected_impact"],
+        "properties": {
+          "finding_id": { "type": "string" },
+          "action": { "type": "string" },
+          "estimated_fix_time_minutes": { "type": "number", "minimum": 0 },
+          "expected_impact": { "type": "string" }
+        }
+      }
+    },
+    "action_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["priority", "action", "owner", "timeline"],
+        "properties": {
+          "priority": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] },
+          "action": { "type": "string" },
+          "owner": { "type": "string" },
+          "timeline": { "type": "string" },
+          "depends_on": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "artifact_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

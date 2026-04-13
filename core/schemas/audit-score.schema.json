@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/paid-ads-skill-pack/core/schemas/audit-score.schema.json",
+  "title": "Paid Ads Audit Score",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aggregate_score", "grade", "platform_scores", "findings"],
+  "properties": {
+    "aggregate_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "grade": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D", "F"]
+    },
+    "scoring_method": {
+      "type": "string",
+      "default": "weighted severity x category score from core/skills/ads/references/scoring-system.md"
+    },
+    "platform_scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "score", "grade", "category_scores"],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": ["google", "meta", "youtube", "linkedin", "tiktok", "microsoft", "apple", "cross_platform", "other"]
+          },
+          "score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "grade": { "type": "string", "enum": ["A", "B", "C", "D", "F"] },
+          "budget_share": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "category_scores": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["category", "score", "weight"],
+              "properties": {
+                "category": { "type": "string" },
+                "score": { "type": "number", "minimum": 0, "maximum": 100 },
+                "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+                "checks_passed": { "type": "integer", "minimum": 0 },
+                "checks_warning": { "type": "integer", "minimum": 0 },
+                "checks_failed": { "type": "integer", "minimum": 0 },
+                "checks_na": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "platform", "severity", "result", "finding", "recommendation", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "platform": { "type": "string" },
+          "category": { "type": "string" },
+          "severity": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] },
+          "result": { "type": "string", "enum": ["PASS", "WARNING", "FAIL", "N/A"] },
+          "finding": { "type": "string" },
+          "recommendation": { "type": "string" },
+          "evidence": { "type": "string" },
+          "estimated_fix_time_minutes": { "type": ["number", "null"], "minimum": 0 },
+          "estimated_impact": { "type": ["string", "null"] },
+          "quick_win": { "type": "boolean", "default": false },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      }
+    }
+  }
+}
